@@ -21,6 +21,24 @@
     }
 }
 
+:root[data-theme="dark"] {
+    --bg: #171212;
+    --card: #221a1a;
+    --ink: #f3eaea;
+    --mute: #a89898;
+    --line: #3a2d2d;
+    --red-soft: #3a1d1d;
+}
+
+:root[data-theme="light"] {
+    --bg: #faf7f7;
+    --card: #ffffff;
+    --ink: #2a1f1f;
+    --mute: #756666;
+    --line: #eadfdf;
+    --red-soft: #fdeeee;
+}
+
 *,
 *::before,
 *::after {
@@ -36,6 +54,7 @@ body {
     font-family: "DM Sans", system-ui, -apple-system, sans-serif;
     line-height: 1.4;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 main {
@@ -84,7 +103,7 @@ input {
     border-radius: var(--radius);
     padding: 9px 11px;
     min-width: 0;
-    transition: border-color 0.15s;
+    transition: border-color 0.15s, background-color 0.2s, color 0.2s;
 }
 
 input:focus-visible,
@@ -119,7 +138,7 @@ button {
     border: 1px solid var(--line);
     background: var(--card);
     color: var(--ink);
-    transition: background-color 0.15s, border-color 0.15s, transform 0.05s;
+    transition: background-color 0.15s, border-color 0.15s, transform 0.05s, color 0.2s;
 }
 
 button:active {

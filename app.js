@@ -3,6 +3,7 @@
 
   const COLORS = { r: '#d32f2f', b: '#1e5fbf' };
   const FONT_FAMILY = 'DM Sans, Arial, sans-serif';
+  const THEME_KEY = 'odontograma_theme';
 
   const SURFACE_TOOLS = [
     ['Do', 'Diente obturado', 'b'],
@@ -51,11 +52,44 @@
     svg: document.getElementById('svg'),
     name: document.getElementById('nm'),
     age: document.getElementById('ed'),
+    btnTheme: document.getElementById('theme-toggle'),
     btnDownload: document.getElementById('dl'),
     btnReset: document.getElementById('rs'),
     chipsSurface: document.getElementById('cs'),
     chipsWhole: document.getElementById('cw'),
     hint: document.getElementById('hint')
+  };
+
+  const getSavedTheme = () => {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      return saved === 'dark' || saved === 'light' ? saved : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const saveTheme = (theme) => {
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // Ignorar si el almacenamiento no está disponible
+    }
+  };
+
+  const getSystemTheme = () =>
+    window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+  const syncThemeButton = (theme) => {
+    const isDark = theme === 'dark';
+    el.btnTheme.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
+    el.btnTheme.setAttribute('aria-pressed', String(isDark));
+  };
+
+  const applyTheme = (theme, persist = false) => {
+    document.documentElement.setAttribute('data-theme', theme);
+    syncThemeButton(theme);
+    if (persist) saveTheme(theme);
   };
 
   const escapeXml = (str) =>
@@ -320,6 +354,12 @@
   }
 
   // Eventos
+  el.btnTheme.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || getSystemTheme();
+    const next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next, true);
+  });
+
   el.svg.addEventListener('click', (e) => {
     const toothGroup = e.target.closest('[data-id]');
     if (!toothGroup) return;
@@ -399,6 +439,7 @@
   });
 
   // Inicialización
+  applyTheme(getSavedTheme() || getSystemTheme(), false);
   renderPalette();
   updateHint();
   renderDiagram();
