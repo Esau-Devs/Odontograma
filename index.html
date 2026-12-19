@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Odontograma clínico interactivo - Solución Dental">
+  <title>Odontograma · Solución Dental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>Odontograma</h1>
+      <p class="sub">Solución Dental · Dra. Karen de Mendoza</p>
+    </header>
+
+    <section class="bar" aria-label="Datos del paciente y acciones">
+      <label for="nm">
+        Nombre completo del paciente
+        <input id="nm" type="text" autocomplete="off" maxlength="80" placeholder="Nombre y apellidos">
+      </label>
+      <label for="ed">
+        Edad
+        <input id="ed" type="number" min="0" max="120" inputmode="numeric" placeholder="Años">
+      </label>
+      <span class="sp"></span>
+      <div class="actions">
+        <button type="button" class="pri" id="dl">Descargar diagrama</button>
+        <button type="button" id="rs">Nuevo paciente</button>
+      </div>
+    </section>
+
+    <div class="sheet">
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 860" role="img" aria-label="Diagrama odontológico interactivo"></svg>
+    </div>
+
+    <section class="pal" aria-label="Herramientas de diagnóstico">
+      <h2>Por superficie</h2>
+      <div class="chips" id="cs" role="group" aria-label="Hallazgos por superficie"></div>
+      <h2>Diente completo</h2>
+      <div class="chips" id="cw" role="group" aria-label="Hallazgos de diente completo"></div>
+      <p class="hint" id="hint" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+
+</html>
